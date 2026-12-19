@@ -1,687 +1,190 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <!-- Segurança e boas práticas -->
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; frame-src *; connect-src *;">
-  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
-  <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains; preload">
-  <meta http-equiv="Cross-Origin-Opener-Policy" content="same-origin">
-  <meta name="referrer" content="no-referrer" />
-  <!-- SEO e redes sociais -->
-  <title>LottoTrivo</title>
-  <meta name="description" content="A LottoTrivo club é a melhor plataforma de apostas com segurança, pagamentos instantâneos via Pix e suporte 24/7. Jogue e multiplique seus ganhos!" />
-  <meta name="keywords" content="LottoTrivo club, feitiiceira.vip, LottoTrivo, banca LottoTrivo, banca LottoTrivo vip, banca de apostas, apostas online, loterias, cassino, palpites esportivos, ganhar dinheiro, apostas seguras, pix rápido, LottoTrivo vip oficial, LottoTrivo vip login, LottoTrivo vip cadastro, LottoTrivo vip esportes, LottoTrivo vip cassino, LottoTrivo vip futebol, LottoTrivo vip resultados, LottoTrivo vip apostas seguras, LottoTrivo vip pix imediato, LottoTrivo vip grupo vip, LottoTrivo vip dicas, LottoTrivo vip análises, LottoTrivo vip estratégias" />
-  <meta name="author" content="LottoTrivo" />
-  <meta name="robots" content="index, follow" />
-  <!-- Open Graph / Facebook -->
-  <meta property="og:title" content="LottoTrivo - A Banca de Apostas Mais Confiável e Rentável" />
-  <meta property="og:description" content="Ganhe dinheiro com apostas seguras na LottoTrivo. Pix rápido e suporte 24h. Jogue agora e maximize seus lucros!" />
-  <meta property="og:image" content="https://lottotrivo.com/logo/logo.png" />
-  <meta property="og:url" content="https://www.LottoTrivo.net" />
-  <meta property="og:type" content="website" />
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="LottoTrivo club - A Banca de Apostas Mais Confiável e Rentável" />
-  <meta name="twitter:description" content="Aposte com segurança e receba via Pix na hora. Acesse agora a LottoTrivo!" />
-  <meta name="twitter:image" content="https://lottotrivo.com/logo/logo.png" />
-  <!-- Favicon -->
-  <link rel="icon" href="https://lottotrivo.com/logo/logo.png" type="image/png">
-  <link rel="shortcut icon" href="https://lottotrivo.com/logo/logo.png" type="image/png">
-  <link rel="icon" href="https://lottotrivo.com/logo/logo.png" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="canonical" href="https://www.LottoTrivo.net" />
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      overflow: hidden;
-      background: #000;
-      font-family: Arial, sans-serif;
-      color: #fff;
-    }
-    .container {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      width: 100%;
-    }
-    .iframe-container {
-      flex: 1;
-      width: 100%;
-    }
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    /* ===== BARRA PRETA INFERIOR ===== */
-    .buttons {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 12px;
-      background: #000;
-      width: 100%;
-      box-sizing: border-box;
-      position: relative;
-      min-height: 56px;
-      border-top: 1px solid #222;
-      z-index: 10000;
-      user-select: none;
-    }
-    .drag-handle {
-      flex: 1;
-      text-align: center;
-      font-size: 14px;
-      font-weight: bold;
-      color: #aaa;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      padding: 6px 0;
-    }
-    .drag-handle span {
-      display: inline-block;
-      animation: bounce 1.8s infinite;
-    }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-
-    /* ===== BOTÃO JOGAR ===== */
-    #botao-jogar {
-      background: linear-gradient(135deg, #ff0000, #ff4d4d, #ff1a1a);
-      color: #fff;
-      border: none;
-      border-radius: 30px;
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      min-width: 100px;
-      height: 42px;
-      padding: 0 18px;
-      box-shadow: 0 0 14px rgba(255, 0, 0, 0.7), 0 3px 10px rgba(0,0,0,0.4);
-      cursor: pointer;
-      transition: all 0.25s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      animation: pulseJogar 1.6s infinite;
-      text-transform: uppercase;
-      margin-left: 10px;
-    }
-    #botao-jogar:hover {
-      transform: scale(1.08);
-      box-shadow: 0 0 22px rgba(255, 0, 0, 1);
-    }
-    @keyframes pulseJogar {
-      0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); }
-      70% { box-shadow: 0 0 0 12px rgba(255, 0, 0, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
-    }
-
-    /* ===== PAINEL DE SUPORTE (ARRASTA PRA CIMA) ===== */
-    .support-panel {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 0;
-      background: #0f1419;
-      color: #e8eef7;
-      overflow: hidden;
-      transition: height 0.35s ease;
-      z-index: 9998;
-      border-top: 2px solid #3b82f6;
-      box-shadow: 0 -8px 30px rgba(0,0,0,0.6);
-    }
-    .support-panel.open {
-      height: 70vh;
-      max-height: 480px;
-    }
-    .support-content {
-      padding: 16px;
-      height: 100%;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-    }
-    .support-content h3 {
-      margin: 0 0 12px;
-      color: #3b82f6;
-      font-size: 18px;
-    }
-    .support-content p {
-      margin: 0 0 12px;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #c5d0e0;
-    }
-    .support-close {
-      align-self: flex-end;
-      background: #3b82f6;
-      color: #fff;
-      border: none;
-      border-radius: 20px;
-      padding: 8px 16px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: auto;
-    }
-
-    @media (max-width: 500px) {
-      #botao-jogar {
-        font-size: 13px;
-        min-width: 88px;
-        height: 38px;
-        padding: 0 14px;
-      }
-      .drag-handle {
-        font-size: 13px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LottoTrivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b10;--surface:#111820;--s2:#1a2433;--border:#243044;--fg:#e8eef6;--muted:#8b9bb0;--primary:#3b82f6;--ink:#f4f8ff;--live:#22c55e;--play:#ef4444}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Manrope,system-ui,sans-serif}
+button,a{font-family:inherit}button{cursor:pointer}
+.app{max-width:32rem;margin:0 auto;padding:20px 16px 120px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px}
+.brand{letter-spacing:.22em;font-size:12px;color:var(--muted);font-weight:700;margin:0}
+h1{margin:0;font-size:32px;line-height:1}
+.live{display:flex;justify-content:flex-end;gap:6px;align-items:center;color:var(--live);margin-top:4px;font-size:12px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--live)}
+.meta{text-align:right;font-size:12px;color:var(--muted);margin:0}
+.refresh{width:100%;height:48px;border:0;border-radius:12px;background:var(--primary);color:var(--ink);font-weight:800;margin-bottom:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{height:40px;border-radius:999px;border:1px solid var(--border);background:var(--s2);color:var(--fg);padding:0 12px;font-weight:700;flex:none}
+.chip.on{background:var(--primary);color:var(--ink);border-color:var(--primary)}
+.chip.ok{color:var(--live);border-color:#166534}
+.chip.dim{color:var(--muted);background:var(--bg)}
+.time{font-size:32px;font-weight:800;margin:0;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.num{background:var(--s2);border-radius:12px;text-align:center;padding:8px 2px}
+.num small{display:block;color:var(--muted);font-size:11px}
+.num b{font-variant-numeric:tabular-nums}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.read div{background:var(--surface);border-radius:12px;padding:8px 10px}
+.read small{color:var(--muted)}
+.read b{display:block}
+.other{width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:16px;color:var(--fg);padding:12px;margin-bottom:10px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:rgba(7,11,16,.96);border-top:1px solid var(--border);z-index:30}
+.dock-in{max-width:32rem;margin:0 auto;display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.sup{flex:1;height:48px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--fg);font-weight:700}
+.jogar{height:48px;min-width:7rem;border-radius:999px;background:var(--play);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none;letter-spacing:.04em}
+.sheet{position:fixed;left:0;right:0;bottom:calc(72px + env(safe-area-inset-bottom));height:min(70dvh,36rem);max-width:32rem;margin:0 auto;background:var(--surface);border-top:1px solid var(--border);z-index:20;display:none;flex-direction:column}
+.sheet.open{display:flex}
+.sh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border)}
+.x{width:40px;height:40px;border-radius:50%;border:0;background:var(--s2);color:var(--fg);font-size:18px}
+.thread{flex:1;overflow:auto;padding:12px 16px}
+.msg{margin:0 24px 10px 0;white-space:pre-wrap;background:var(--s2);border-radius:16px;padding:10px 12px;font-size:14px;line-height:1.45}
+.msg.me{margin:0 0 10px 32px;background:var(--primary);color:var(--ink)}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 12px}
+.picks button{border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--fg);padding:8px 12px;font-size:12px;font-weight:700}
+.composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border)}
+.composer input{flex:1;height:44px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--fg);padding:0 14px}
+.composer button{height:44px;border:0;border-radius:999px;background:var(--primary);color:var(--ink);font-weight:800;padding:0 16px}
+.err{color:var(--fg);background:#2a1214;border:1px solid #7f1d1d;border-radius:12px;padding:12px;margin-bottom:12px}
+a.link{color:var(--primary);font-weight:700;font-size:12px;text-decoration:none}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="iframe-container">
-      <iframe allow='clipboard-read; clipboard-write' frameborder='0' height='95%' id='embeddedIframe' loading='lazy' src='https://lucianodelira.github.io/Resultado-lottotrivo-/' title='Conteúdo interativo da LottoTrivo' width='100%'></iframe>
-    </div>
-
-    <!-- BARRA PRETA INFERIOR + BOTÃO JOGAR -->
-    <div class="buttons" id="bottom-bar">
-      <div class="drag-handle" id="drag-handle">
-        <span>↑</span> Arrasta pra cima para o Suporte
-      </div>
-      <button id="botao-jogar" title="Jogar Agora">
-        JOGAR
-      </button>
-    </div>
+<div class="app">
+  <div class="top">
+    <div><p class="brand">LOTTO TRIVO</p><h1>Resultados</h1></div>
+    <p class="meta" id="status">Sincronizando<span class="live"><span class="dot"></span>ao vivo</span></p>
   </div>
-
-  <!-- PAINEL DE SUPORTE -->
-  <div class="support-panel" id="support-panel">
-    <div class="support-content">
-      <h3>Suporte Já Deu Certo</h3>
-      <p>Olá! Como posso te ajudar hoje?<br>
-      Estamos aqui para tirar suas dúvidas e auxiliar no que precisar.</p>
-      <p>Horário de atendimento: 24h</p>
-      <button class="support-close" id="support-close">Fechar</button>
-    </div>
-  </div>
-
-  <!-- Banner de instalação -->
-  <div id="install-banner" style="display:none; position: fixed; bottom: 20px; left: 20px; right: 20px; background: #111; color: #fff; padding: 16px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.6); z-index: 9999; text-align: center;">
-    <p style="margin: 0 0 10px;">📲 Instale nosso app para acesso mais rápido e fácil!</p>
-    <button onclick="instalarApp()" style="background: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer;">Instalar App</button>
-  </div>
-
-  <script>
-    // ===== BOTÃO JOGAR =====
-    document.getElementById("botao-jogar").addEventListener("click", function () {
-      window.open("https://app.acertos.online/pr/sbrqjugZ", "_blank");
-    });
-
-    // ===== BARRA ARRASTA PRA CIMA (SUPORTE) =====
-    const bottomBar = document.getElementById("bottom-bar");
-    const dragHandle = document.getElementById("drag-handle");
-    const supportPanel = document.getElementById("support-panel");
-    const supportClose = document.getElementById("support-close");
-
-    let startY = 0;
-    let isDragging = false;
-
-    function openSupport() {
-      supportPanel.classList.add("open");
-    }
-    function closeSupport() {
-      supportPanel.classList.remove("open");
-    }
-
-    dragHandle.addEventListener("click", openSupport);
-    supportClose.addEventListener("click", closeSupport);
-
-    // Suporte a arrastar (touch e mouse)
-    bottomBar.addEventListener("touchstart", e => {
-      startY = e.touches[0].clientY;
-      isDragging = true;
-    }, { passive: true });
-
-    bottomBar.addEventListener("touchmove", e => {
-      if (!isDragging) return;
-      const currentY = e.touches[0].clientY;
-      if (startY - currentY > 40) { // arrastou pra cima
-        openSupport();
-        isDragging = false;
-      }
-    }, { passive: true });
-
-    bottomBar.addEventListener("touchend", () => { isDragging = false; });
-
-    // Mouse (para desktop)
-    bottomBar.addEventListener("mousedown", e => {
-      startY = e.clientY;
-      isDragging = true;
-    });
-    document.addEventListener("mousemove", e => {
-      if (!isDragging) return;
-      if (startY - e.clientY > 40) {
-        openSupport();
-        isDragging = false;
-      }
-    });
-    document.addEventListener("mouseup", () => { isDragging = false; });
-
-    // Service Worker e instalação do app
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker.js')
-        .then(reg => console.log('[SW] Registrado com sucesso!', reg))
-        .catch(err => console.error('[SW] Erro ao registrar:', err));
-    }
-    let deferredPrompt;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      if (!localStorage.getItem('appInstalado')) {
-        document.getElementById('install-banner').style.display = 'block';
-      }
-    });
-    function instalarApp() {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then((choiceResult) => {
-          if (choiceResult.outcome === 'accepted') {
-            console.log('Usuário aceitou instalar o app');
-            localStorage.setItem('appInstalado', 'true');
-          } else {
-            console.log('Usuário recusou instalar o app');
-          }
-          document.getElementById('install-banner').style.display = 'none';
-          deferredPrompt = null;
-        });
-      } else {
-        alert("Você já instalou ou ainda não pode instalar.");
-      }
-    }
-  </script>
-
-<!-- BANNER WHATSAPP - GRUPO DE PALPITES -->
-<!-- ========================================= -->
-<div id="whats-banner" style="display: none;">
-  <button
-    onclick="fecharWhatsBanner()"
-    class="whats-fechar"
-    aria-label="Fechar banner"
-  >
-    ×
-  </button>
-  <div class="whats-icon-top">
-    <img
-      src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
-      alt="WhatsApp"
-    >
-  </div>
-  <h2>🔥 ENTRE NO GRUPO DE PALPITES!</h2>
-  <p>
-    Receba palpites, informações e novidades<br>
-    diretamente no seu WhatsApp.
-  </p>
-  <a
-    href="https://chat.whatsapp.com/E8YBSauoGpUG4HMTe3uZCr"
-    target="_blank"
-    rel="noopener noreferrer"
-    onclick="fecharWhatsBanner()"
-    class="whats-button"
-  >
-    <img
-      src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
-      alt="WhatsApp"
-    >
-    <span>
-      PARTICIPAR DO GRUPO
-    </span>
-  </a>
-  <div class="whats-rodape">
-    ✅ Grupo gratuito • Entre agora!
-  </div>
+  <button class="refresh" id="refresh" type="button">Atualizar agora</button>
+  <div id="error"></div>
+  <section class="card">
+    <div class="row"><h2 style="margin:0;font-size:14px">Horários de hoje</h2><span style="color:var(--muted);font-size:12px">toque para abrir</span></div>
+    <div class="chips" id="chips"></div>
+  </section>
+  <article class="card" id="hero"></article>
+  <section class="card" id="read" style="background:var(--bg)"></section>
+  <h2 style="font-size:14px;color:var(--muted)">Outros sorteios</h2>
+  <div id="others"></div>
 </div>
-
-<style>
-#whats-banner {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 380px;
-  max-width: calc(100% - 30px);
-  padding: 35px 25px 28px;
-  background:
-    radial-gradient(
-      circle at top,
-      #123c28 0%,
-      #111 45%,
-      #080808 100%
-    );
-  border: 2px solid #25D366;
-  border-radius: 22px;
-  text-align: center;
-  font-family: Arial, sans-serif;
-  z-index: 999999;
-  box-shadow:
-    0 0 15px rgba(37,211,102,.7),
-    0 0 40px rgba(37,211,102,.4),
-    0 15px 50px rgba(0,0,0,.8);
-  animation:
-    bannerEntrada .5s ease,
-    bannerBrilho 2s infinite;
-}
-@keyframes bannerEntrada {
-  from {
-    opacity: 0;
-    transform:
-      translate(-50%, -45%)
-      scale(.8);
-  }
-  to {
-    opacity: 1;
-    transform:
-      translate(-50%, -50%)
-      scale(1);
-  }
-}
-@keyframes bannerBrilho {
-  0%, 100% {
-    box-shadow:
-      0 0 15px rgba(37,211,102,.6),
-      0 0 40px rgba(37,211,102,.3),
-      0 15px 50px rgba(0,0,0,.8);
-  }
-  50% {
-    box-shadow:
-      0 0 25px rgba(37,211,102,1),
-      0 0 60px rgba(37,211,102,.55),
-      0 15px 50px rgba(0,0,0,.8);
-  }
-}
-.whats-fechar {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 35px;
-  height: 35px;
-  border: 0;
-  border-radius: 50%;
-  background: #ff1744;
-  color: #fff;
-  font-size: 25px;
-  font-weight: bold;
-  line-height: 35px;
-  cursor: pointer;
-  box-shadow:
-    0 0 12px rgba(255,23,68,.6);
-  transition: .2s;
-}
-.whats-fechar:hover {
-  transform: scale(1.12);
-  background: #ff0033;
-}
-.whats-icon-top {
-  width: 75px;
-  height: 75px;
-  margin: 0 auto 12px;
-  border-radius: 50%;
-  background: #25D366;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow:
-    0 0 15px #25D366,
-    0 0 35px rgba(37,211,102,.6);
-  animation: iconPulse 1.5s infinite;
-}
-.whats-icon-top img {
-  width: 48px;
-  height: 48px;
-}
-@keyframes iconPulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.08);
-  }
-}
-#whats-banner h2 {
-  margin: 8px 0 10px;
-  color: #25D366;
-  font-size: 23px;
-  font-weight: 900;
-  font-family: Arial, sans-serif;
-  text-shadow:
-    0 0 8px rgba(37,211,102,.8);
-}
-#whats-banner p {
-  margin: 0;
-  color: #ddd;
-  font-size: 14px;
-  line-height: 1.5;
-}
-.whats-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-  box-sizing: border-box;
-  margin-top: 20px;
-  padding: 16px 15px;
-  background:
-    linear-gradient(
-      45deg,
-      #00c853,
-      #25D366,
-      #00e676
-    );
-  color: #fff;
-  border-radius: 14px;
-  text-decoration: none;
-  font-size: 17px;
-  font-weight: 900;
-  letter-spacing: .3px;
-  box-shadow:
-    0 5px 20px rgba(37,211,102,.5);
-  animation: buttonPulse 1.8s infinite;
-  transition: .2s;
-}
-.whats-button img {
-  width: 30px;
-  height: 30px;
-}
-.whats-button:hover {
-  transform: scale(1.04);
-  box-shadow:
-    0 0 20px rgba(37,211,102,1),
-    0 0 40px rgba(37,211,102,.5);
-}
-@keyframes buttonPulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.025);
-  }
-}
-.whats-rodape {
-  margin-top: 14px;
-  color: #25D366;
-  font-size: 12px;
-  font-weight: bold;
-}
-@media (max-width: 480px) {
-  #whats-banner {
-    width: 330px;
-    padding: 30px 20px 23px;
-  }
-  #whats-banner h2 {
-    font-size: 20px;
-  }
-  #whats-banner p {
-    font-size: 13px;
-  }
-  .whats-button {
-    font-size: 15px;
-    padding: 15px 10px;
-  }
-}
-.whats-banner-fechando {
-  opacity: 0 !important;
-  transform:
-    translate(-50%, -50%)
-    scale(.8) !important;
-  transition: .25s ease;
-}
-</style>
-
+<div class="dock"><div class="dock-in">
+  <button class="sup" id="supBtn" type="button">Suporte</button>
+  <a class="jogar" href="https://app.acertos.online/pr/sbrqjugZ" target="_blank" rel="noreferrer">JOGAR</a>
+</div></div>
+<section class="sheet" id="sheet">
+  <div class="sh"><div><b>Suporte Já Deu Certo</b><div style="color:var(--muted);font-size:12px">Atendimento automático · loterias</div></div><button class="x" id="closeSup" type="button" aria-label="Fechar">×</button></div>
+  <div class="thread" id="thread"></div>
+  <form class="composer" id="form"><input id="draft" placeholder="Digite sua mensagem" aria-label="Mensagem"><button type="submit">Enviar</button></form>
+</section>
 <script>
-function deveMostrarBanner() {
-  const hoje = new Date().toDateString();
-  const ultimaExibicao = localStorage.getItem('whatsBannerUltimaExibicao');
-  if (ultimaExibicao === hoje) {
-    return false;
-  }
-  return true;
+const API="https://script.google.com/macros/s/AKfycbyQpGrbaq8q8xUB6n2qT6tabyg7cJ6zdw3l1V5yb1ftKWy2Hl8s1YdCsYZ0ARu_kk4KHg/exec";
+const PLAY="https://app.acertos.online/pr/sbrqjugZ";
+const GRUPO="https://chat.whatsapp.com/E8YBSauoGpUG4HMTe3uZCr";
+const TIMES=["01:30","05:30","07:30","09:30","11:30","13:30","15:30","18:30","20:30","22:30"];
+const ANIMALS=["Avestruz","Águia","Burro","Borboleta","Cachorro","Cabra","Carneiro","Camelo","Cobra","Coelho","Cavalo","Elefante","Galo","Gato","Jacaré","Leão","Macaco","Porco","Pavão","Peru","Touro","Tigre","Urso","Veado","Vaca"];
+const COT="Cotações informadas pela plataforma, por R$ 1,00 apostado:\n• Milhar: R$ 8.000,00\n• Centena: R$ 800,00\n• Dezena: R$ 80,00\n• Grupo: R$ 20,00\n• Unidade: R$ 8,00\nConfira sempre no aplicativo antes de apostar.";
+const COTS="Cotações informadas para a SuperBancas, por R$ 1,00 apostado:\n• Milhar: R$ 9.000,00\n• Centena: R$ 900,00\n• Dezena: R$ 90,00\n• Grupo: R$ 22,00\n• Unidade: R$ 9,00\nConfira sempre no aplicativo.";
+const BONUS="Bônus de recarga informados pela plataforma:\n• Até 25% na primeira recarga de cliente novo\n• 15% em dias de Loteria Federal\n• 10% em dias normais\nO bônus vale apenas na primeira recarga do dia. As condições ficam no aplicativo.";
+const BANKS=[
+ ["acertos","Acertos Club",["acertos","acertos club","acertosclub","acerto"],PLAY,BONUS,COT],
+ ["feiticeira","Feiticeira Club",["feiticeira","feiticeira club"],"https://app.feiticeira.vip/pr/PRBJ9rmd",BONUS,COT],
+ ["superacertos","Super Acertos",["super acertos","superacertos","super acerto"],"https://app.superacertos.club/pr/DiNatQPp",BONUS,COT],
+ ["brasileira","Banca Brasileira",["banca brasileira","brasileira","banca br"],"https://app.bancabrasileira.com.br/pr/J2AWPe67",BONUS,COT],
+ ["super","SuperBancas",["superbancas","super bancas","super banca"],"https://app.superbancas.club/pr/Q3WZ1haO","A SuperBancas não possui bônus de recarga, segundo o que foi informado ao suporte.",COTS],
+ ["tiger","Tiger Club",["tiger","tiger club","tigrinho","fortune tiger"],"https://app.superacertos.club/pr/DiNatQPp",BONUS,COT],
+ ["aguia","Águia Oficial",["aguia","aguia oficial"],"https://app.aguiaoficial.vip/pr/stBCno8r",BONUS,COT]
+].map(([key,name,aliases,link,bonus,cotacao])=>({key,name,aliases,link,bonus,cotacao}));
+const TOPICS=[["Bônus","quero saber sobre bônus"],["Cotação","qual é a cotação"],["Depósito","como faço um depósito"],["Saque","como faço um saque"],["Saque recusado","meu saque foi recusado"],["Como jogar","como jogar nas loterias"],["Pule","o resultado não saiu, a pule vale"],["Não consigo entrar","não consigo entrar na conta"],["Grupo de palpites","quero o grupo de palpites"],["Trocar banca","quero trocar de aplicativo"]].map(([label,value])=>({label,value}));
+let draws=[],today="",picked=null,session={phase:"ask",pending:null,platform:null},messages=[],mid=1,busy=false;
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim()}
+function bank(k){return BANKS.find(b=>b.key===k)||null}
+function detect(text){const n=norm(text);let best=null,score=0;for(const p of BANKS){for(const a of p.aliases){const al=norm(a);if(n===al)return p;if((" "+n+" ").includes(" "+al+" ")&&al.length>score){score=al.length;best=p}}}return best}
+function yes(t){const n=norm(t);return ["sim","isso","correto","certo","ok","confirmo","pode ser","positivo"].some(w=>n===w||n.startsWith(w+" "))}
+function no(t){const n=norm(t);return ["nao","errado","outro","outra","negativo"].some(w=>n===w||n.startsWith(w+" "))}
+function chipsOf(){return BANKS.map(p=>({label:p.name,value:p.name}))}
+function answer(p,text){const n=norm(text);
+ if(/grupo de palpite|grupo whatsapp|entrar no grupo/.test(n))return "Grupo de palpites no WhatsApp:\n"+GRUPO+"\nO grupo é gratuito. Os resultados oficiais continuam nesta página.";
+ if(/recuperar|esqueci a senha|nao consigo entrar|perdi o acesso/.test(n))return "Para recuperar o acesso:\n1. Use Recuperar conta só na página oficial.\n2. Não envie CPF, senha ou código neste chat.\n3. Se perdeu o número cadastrado, fale com o suporte da própria banca.\nEste atendimento não acessa contas.";
+ if(/banco nao|recarga recus|nao consigo recarregar|pix recus/.test(n))return "Se o banco recusou a recarga, espere de 1 a 4 horas e confira se o valor foi debitado antes de tentar de novo. Se continuar, fale com o suporte da banca.";
+ if(/saque.*recus|recus.*saque|nao consegui sacar/.test(n))return "Saque recusado: confira nome, CPF e chave Pix. Espere de 30 minutos a 1 hora. Este chat não aprova saque.";
+ if(/bonus|promo/.test(n))return p.bonus;
+ if(/cotacao|milhar|centena|quanto paga/.test(n))return p.cotacao;
+ if(/deposito|recarreg|pix|colocar dinheiro/.test(n))return "Depósito no "+p.name+":\n1. Entre pelo aplicativo oficial.\n2. Abra Depósito / Recarga.\n3. Escolha Pix e confira os dados.\n4. Só repita o pagamento se o saldo não entrou.\nLink: "+p.link;
+ if(/saque|sacar|retirar/.test(n))return "Saque no "+p.name+": acompanhe o pedido e a chave Pix dentro do aplicativo. Este chat não libera pagamento.";
+ if(/tutorial|como jogar|como apostar|loteria/.test(n))return "Como jogar nas loterias:\n• Grupo: animal de 1 a 25\n• Dezena: dois últimos dígitos\n• Centena: três últimos\n• Milhar: os quatro dígitos\nGuarde o comprovante. Não use dinheiro de despesa essencial.";
+ if(/pule|resultado nao saiu|sorteio nao/.test(n))return "Se o sorteio não ocorreu, a regra informada por essas bancas é manter a pule para o sorteio seguinte. Confirme no aplicativo. Não é garantia deste chat.";
+ if(/bingo|cartela/.test(n))return "No bingo o prêmio depende do padrão sorteado. Horários e cartelas ficam no aplicativo.";
+ if(/cassino|casino|slot|tigrinho/.test(n))return "O atendimento daqui prioriza loterias. Cassino usa outro sistema.\n"+p.link;
+ if(/excluir|apagar conta|deletar/.test(n))return "Este chat não exclui conta. Peça pelos canais oficiais da banca.";
+ if(/problema|erro|nao caiu|nao credit|travou/.test(n))return "Problemas comuns no "+p.name+":\n• App lento: atualize e limpe o cache.\n• Depósito parado: confira o comprovante.\n• Saque recusado: revise o Pix.\n• Resultado atrasado: veja a regra da pule.";
+ return p.name+": oriento sobre loterias, depósito, saque, cotação e pule. Não acesso saldo nem aprovo pagamento. O que você precisa?";
 }
-function marcarBannerComoExibido() {
-  const hoje = new Date().toDateString();
-  localStorage.setItem('whatsBannerUltimaExibicao', hoje);
+function handle(text){
+ if(/trocar|outra banca|outro app|mudar de aplicativo/.test(norm(text))){session={phase:"ask",pending:null,platform:null};return[{text:"Certo. Qual banca agora?",chips:chipsOf()}]}
+ if(session.phase==="ask"){const f=detect(text);if(!f)return[{text:"Não identifiquei a banca. Escolha uma opção ou escreva o nome.",chips:chipsOf()}];session={phase:"confirm",pending:f.key,platform:null};return[{text:"Você quer suporte da "+f.name+"?",chips:[{label:"Sim, é essa",value:"sim"},{label:"Não, é outra",value:"não"}]}]}
+ if(session.phase==="confirm"){
+  if(yes(text)&&session.pending){const p=bank(session.pending);session={phase:"help",pending:null,platform:p.key};return[{text:"Suporte da "+p.name+". Prioridade: loterias. Não tenho acesso à sua conta. Qual é a dúvida?",chips:TOPICS}]}
+  if(no(text)){session={phase:"ask",pending:null,platform:null};return[{text:"Sem problema. Qual é a banca?",chips:chipsOf()}]}
+  const o=detect(text);if(o){session.pending=o.key;return[{text:"Então é a "+o.name+"?",chips:[{label:"Sim",value:"sim"},{label:"Não",value:"não"}]}]}
+  return[{text:"Responda sim ou não.",chips:[{label:"Sim",value:"sim"},{label:"Não",value:"não"}]}]
+ }
+ const p=bank(session.platform);if(!p){session={phase:"ask",pending:null,platform:null};return[{text:"Diga qual banca você usa.",chips:chipsOf()}]}
+ const n=norm(text);
+ if(/^sim resolveu|^resolveu/.test(n))return[{text:"Anotado como resolvido. Se surgir outra dúvida, escolha um assunto.",chips:TOPICS}];
+ if(/nao resolveu/.test(n))return[{text:"Ainda em aberto. Canal oficial:\n"+p.link,chips:TOPICS}];
+ return[{text:answer(p,text),chips:TOPICS}];
 }
-function fecharWhatsBanner() {
-  const banner = document.getElementById("whats-banner");
-  if (!banner) return;
-  marcarBannerComoExibido();
-  banner.classList.add("whats-banner-fechando");
-  setTimeout(function () {
-    banner.remove();
-  }, 250);
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function pushBot(turns){for(const t of turns)messages.push({id:mid++,from:"bot",text:t.text,chips:t.chips})}
+function renderChat(){
+ const box=document.getElementById("thread");
+ const last=messages[messages.length-1];
+ box.innerHTML=messages.map(m=>'<p class="msg '+(m.from==="user"?"me":"")+'">'+esc(m.text)+"</p>"+(m.chips&&m.id===last.id?'<div class="picks">'+m.chips.map(c=>'<button type="button" data-v="'+esc(c.value)+'">'+esc(c.label)+"</button>").join("")+"</div>":"")).join("")+(busy?'<p style="color:var(--muted);font-size:12px">Digitando…</p>':"");
+ box.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>ask(b.dataset.v));
+ box.scrollTop=box.scrollHeight;
 }
-document.addEventListener('DOMContentLoaded', function () {
-  const banner = document.getElementById("whats-banner");
-  if (!banner) return;
-  if (deveMostrarBanner()) {
-    banner.style.display = "block";
-  } else {
-    banner.remove();
-  }
-});
+function ask(text){text=text.trim();if(!text||busy)return;messages.push({id:mid++,from:"user",text});document.getElementById("draft").value="";busy=true;renderChat();setTimeout(()=>{pushBot(handle(text));busy=false;renderChat()},420)}
+function clock(){return new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date())}
+function groupOf(d){const n=((d%100)+100)%100;const i=n===0?24:Math.ceil(n/4)-1;return (i+1)+" · "+ANIMALS[i]}
+function featured(){const tod=draws.filter(d=>d.dateKey===today);if(picked)return draws.find(d=>d.id===picked)||tod[0]||draws[0]||null;return tod[0]||draws[0]||null}
+function render(){
+ const f=featured();const tod=draws.filter(d=>d.dateKey===today);const hm=clock();
+ document.getElementById("chips").innerHTML=TIMES.map(t=>{const hit=tod.some(d=>d.time===t);const on=f&&f.dateKey===today&&f.time===t;const cls=on?"on":hit?"ok":hm>=t?"dim":"";return '<button class="chip '+cls+'" data-t="'+t+'" type="button">'+t+"</button>"}).join("");
+ document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const hit=tod.find(d=>d.time===b.dataset.t);if(hit){picked=hit.id;render()}});
+ const hero=document.getElementById("hero");
+ if(!f){hero.innerHTML='<p style="color:var(--muted);text-align:center">Nenhum sorteio publicado ainda.</p>';document.getElementById("read").innerHTML="";}
+ else{
+  hero.innerHTML='<div class="row"><div><p style="margin:0;color:var(--primary);font-size:12px;font-weight:700">Último em destaque</p><p class="time">'+f.time+'</p></div><span style="color:var(--muted)">'+f.dateLabel+"</span></div><div class=\"grid\">"+f.numbers.map((n,i)=>'<div class="num"><small>'+(i+1)+'º</small><b>'+n+"</b></div>").join("")+"</div>";
+  const mil=f.numbers[0];const dez=mil.slice(2);
+  document.getElementById("read").innerHTML='<div class="row"><div><h2 style="margin:0;font-size:14px">Leitura do 1º prêmio</h2><p style="margin:4px 0 0;color:var(--muted);font-size:12px">Extraído do resultado. Não é recomendação de aposta.</p></div><a class="link" href="'+GRUPO+'" target="_blank" rel="noreferrer">Grupo</a></div><div class="read"><div><small>Milhar</small><b>'+mil+'</b></div><div><small>Centena</small><b>'+mil.slice(1)+'</b></div><div><small>Dezena</small><b>'+dez+'</b></div><div><small>Grupo</small><b>'+groupOf(Number(dez))+"</b></div></div>";
+ }
+ document.getElementById("others").innerHTML=draws.filter(d=>!f||d.id!==f.id).slice(0,8).map(d=>'<button class="other" data-id="'+d.id+'" type="button"><div class="row"><b style="color:var(--primary)">'+d.time+'</b><span style="color:var(--muted)">'+d.dateLabel+'</span></div><div style="margin-top:6px;font-weight:700;letter-spacing:.04em">'+d.numbers.slice(0,5).join("  ")+"</div></button>").join("");
+ document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{picked=b.dataset.id;render();window.scrollTo({top:0,behavior:"smooth"})});
+}
+async function load(){
+ try{
+  const res=await fetch(API+"?action=resultados",{cache:"no-store"});
+  if(!res.ok)throw new Error("A fonte de resultados não respondeu.");
+  const json=await res.json();
+  if(json.sucesso===false)throw new Error(json.erro||"Erro na fonte.");
+  today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  draws=(json.resultados||[]).map(r=>{const m=String(r.datetime||"").match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/);if(!m)return null;const numbers=(r.numeros||[]).map(n=>String(n).replace(/\D/g,"").padStart(4,"0").slice(-4));const [y,mo,d]=m[1].split("-");return {id:String(r.id||m[1]+m[2]+m[3]),datetime:r.datetime,time:m[2]+":"+m[3],dateKey:m[1],dateLabel:d+"/"+mo+"/"+y,numbers}}).filter(Boolean).sort((a,b)=>b.datetime.localeCompare(a.datetime));
+  document.getElementById("error").innerHTML="";
+  document.getElementById("status").innerHTML="Atualizado "+clock()+'<span class="live"><span class="dot"></span>ao vivo</span>';
+ }catch(e){document.getElementById("error").innerHTML='<p class="err">'+esc(e.message)+"</p>"}
+ render();
+}
+document.getElementById("refresh").onclick=load;
+document.getElementById("supBtn").onclick=()=>{const s=document.getElementById("sheet");s.classList.toggle("open");document.getElementById("supBtn").textContent=s.classList.contains("open")?"Fechar suporte":"Suporte";if(s.classList.contains("open"))renderChat()};
+document.getElementById("closeSup").onclick=()=>{document.getElementById("sheet").classList.remove("open");document.getElementById("supBtn").textContent="Suporte"};
+document.getElementById("form").onsubmit=e=>{e.preventDefault();ask(document.getElementById("draft").value)};
+pushBot([{text:"Sou o suporte do Já Deu Certo. Os resultados ficam na tela principal. Para orientar depósito, saque ou cotação, diga qual banca você usa.",chips:chipsOf()}]);
+load();setInterval(load,60000);
 </script>
-
-   <!-- ANÚNCIO DIÁRIO -->
-<style>
-#anuncio-overlay{
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,.45);
-    backdrop-filter:blur(8px);
-    -webkit-backdrop-filter:blur(8px);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    z-index:999999;
-    opacity:0;
-    visibility:hidden;
-    transition:.3s;
-}
-#anuncio-overlay.show{
-    opacity:1;
-    visibility:visible;
-}
-#anuncio-box{
-    position:relative;
-    max-width:90%;
-    max-height:90%;
-    animation:zoom .25s ease;
-}
-#anuncio-img{
-    display:block;
-    max-width:100%;
-    max-height:90vh;
-    border-radius:12px;
-    box-shadow:0 10px 40px rgba(0,0,0,.4);
-    cursor:pointer;
-}
-#fechar-anuncio{
-    position:absolute;
-    top:-15px;
-    right:-15px;
-    width:38px;
-    height:38px;
-    border:none;
-    border-radius:50%;
-    background:#e53935;
-    color:#fff;
-    font-size:24px;
-    font-weight:bold;
-    cursor:pointer;
-    box-shadow:0 3px 10px rgba(0,0,0,.4);
-}
-#fechar-anuncio:hover{
-    background:#c62828;
-}
-@keyframes zoom{
-    from{
-        transform:scale(.85);
-        opacity:0;
-    }
-    to{
-        transform:scale(1);
-        opacity:1;
-    }
-}
-</style>
-<div id="anuncio-overlay">
-    <div id="anuncio-box">
-        <button id="fechar-anuncio">&times;</button>
-        <img
-            id="anuncio-img"
-            src="anuncio.png"
-            alt="Anúncio">
-    </div>
-</div>
-<script>
-(function(){
-    const LINK = "https://login.lottotrivo.net/";
-    const STORAGE_KEY = "anuncio_visto";
-    const hoje = new Date().toISOString().slice(0,10);
-    const overlay = document.getElementById("anuncio-overlay");
-    const imagem = document.getElementById("anuncio-img");
-    const fechar = document.getElementById("fechar-anuncio");
-    if(localStorage.getItem(STORAGE_KEY) !== hoje){
-        overlay.classList.add("show");
-    }
-    function ocultar(){
-        overlay.classList.remove("show");
-        localStorage.setItem(STORAGE_KEY, hoje);
-    }
-    fechar.addEventListener("click", function(e){
-        e.stopPropagation();
-        ocultar();
-    });
-    imagem.addEventListener("click", function(){
-        ocultar();
-        window.location.href = LINK;
-    });
-})();
-</script>
-
-<script data-cfasync="false" src="https://bauval.org/14/5750d013c9656d480e757154005854a1"></script>
-  
 </body>
 </html>
